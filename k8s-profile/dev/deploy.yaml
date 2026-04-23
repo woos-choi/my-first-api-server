@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sk120-myfirst-api-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sk120-myfirst-api-server
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8080'
+        prometheus.io/path: '/actuator/prometheus'
+        update: 17d3e6b1
+      labels:
+        app: sk120-myfirst-api-server
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: myfirst-api-server
+        image: amdp-registry.skala-ai.com/skala25a/sk120-myfirst-api-server:1.0.0
+        imagePullPolicy: Always
+        env:
+        - name: USER_NAME
+          value: sk120
+        - name: NAMESPACE
+          value: class-cloud
+        - name: SPRING_PROFILES_ACTIVE  
+          value: "prod"  
